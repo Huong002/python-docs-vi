@@ -1,11 +1,9 @@
 name: Linting Workflow
 
 on:
-  schedule:
-    - cron: '0 0 * * *'
   push:
     branches:
-      - '*'
+      - "3.15"
   workflow_dispatch:
 
 jobs:

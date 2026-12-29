@@ -3,7 +3,6 @@ name: Deploy Pages
 on:
   push:
     branches:
-      - master
       - "3.15"
   workflow_dispatch:
 
@@ -39,6 +38,7 @@ jobs:
       - uses: sphinx-doc/github-problem-matcher@v1.1
       - run: make -e SPHINXERRORHANDLING="--keep-going" SPHINXOPTS="--color -D language='vi'" html
         working-directory: ./Doc
+      - run: touch Doc/build/html/.nojekyll
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
